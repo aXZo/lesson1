@@ -5,9 +5,9 @@ const App: React.FC = () => {
   return (
     <div className="page">
       <header className="page-header">
-        <div className="logo-mark">DW</div>
+        <div className="logo-mark">ЦБ</div>
         <div className="brand-block">
-          <div className="brand-title">Digital Wellness</div>
+          <div className="brand-title">Цифровой баланс</div>
           <div className="brand-subtitle">
             Одностраничный информационный сайт о цифровом балансе
           </div>
@@ -24,7 +24,7 @@ const App: React.FC = () => {
         <section className="hero">
           <div className="hero-text">
             <p className="hero-label">ИНФОРМАЦИОННЫЙ ПРОЕКТ</p>
-            <h1>Цифровое благополучие без радикальных ограничений</h1>
+            <h1>Цифровой баланс без радикальных ограничений</h1>
             <p className="hero-description">
               Этот одностраничный сайт показывает, как с помощью аккуратного UI/UX‑дизайна
               можно донести важную информацию о балансе между онлайн‑и офлайн‑жизнью.
@@ -167,8 +167,8 @@ const App: React.FC = () => {
               <div className="tip">
                 <h3>1. Поясните тему и цель</h3>
                 <p>
-                  В отчёте опишите, что это React‑одностраничник без бэкенда, который
-                  демонстрирует информационный UI и мягкие интерактивные эффекты.
+                  В отчёте опишите, что это React‑одностраничник про цифровой баланс,
+                  который демонстрирует информационный UI и мягкие интерактивные эффекты.
                 </p>
               </div>
               <div className="tip">
@@ -201,11 +201,100 @@ const App: React.FC = () => {
             </aside>
           </div>
         </section>
+
+        <section id="day-map" className="section section--alt">
+          <div className="section-header narrow">
+            <p className="section-label">КАРТА ДНЯ</p>
+            <h2>Пример сбалансированного цифрового дня</h2>
+            <p className="section-description">
+              Этот блок показывает, как можно визуально разложить обычный день на
+              интервалы и заранее решить, где уместны гаджеты, а где лучше переключиться
+              в офлайн.
+            </p>
+          </div>
+
+          <div className="steps">
+            <div className="step">
+              <div className="step-number">Утро</div>
+              <div className="step-body">
+                <h3>Цифровой «зазор» после пробуждения</h3>
+                <p>
+                  Первые 30–60 минут после подъёма — без ленты новостей. Интерфейс может
+                  напомнить об этом через мягкий виджет на стартовом экране.
+                </p>
+              </div>
+            </div>
+
+            <div className="step">
+              <div className="step-number">День</div>
+              <div className="step-body">
+                <h3>Фокус‑интервалы и короткие проверки</h3>
+                <p>
+                  Рабочие блоки по 45–50 минут с отключёнными уведомлениями. Сайт может
+                  визуально отмечать такие интервалы как «оконные» зоны концентрации.
+                </p>
+              </div>
+            </div>
+
+            <div className="step">
+              <div className="step-number">Вечер</div>
+              <div className="step-body">
+                <h3>Мягкое снижение экранного времени</h3>
+                <p>
+                  За 1–2 часа до сна — минимум яркого контента и мессенджеров. В интерфейсе
+                  это может быть отдельный режим «спокойный вечер» с приглушёнными цветами.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="section">
+          <div className="section-header narrow">
+            <p className="section-label">ВОПРОСЫ</p>
+            <h2>Краткий FAQ по проекту «Цифровой баланс»</h2>
+          </div>
+
+          <div className="steps">
+            <div className="step">
+              <div className="step-number">Q1</div>
+              <div className="step-body">
+                <h3>Для чего нужен этот сайт?</h3>
+                <p>
+                  Это учебный пример UI/UX‑дизайна: на нём удобно показывать работу с
+                  сеткой, типографикой и смысловыми блоками на React.
+                </p>
+              </div>
+            </div>
+
+            <div className="step">
+              <div className="step-number">Q2</div>
+              <div className="step-body">
+                <h3>Можно ли его расширить?</h3>
+                <p>
+                  Да, можно добавить реальные данные, авторизацию или интеграцию с API
+                  экранного времени — архитектура лендинга это позволяет.
+                </p>
+              </div>
+            </div>
+
+            <div className="step">
+              <div className="step-number">Q3</div>
+              <div className="step-body">
+                <h3>Почему одностраничный формат?</h3>
+                <p>
+                  Такой формат удобен для самостоятельной работы: все решения по дизайну и
+                  структуре видны сразу, без сложной навигации.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="page-footer">
-        <span>Учебный React‑проект · Digital Wellness · 2026</span>
-        <span>Backend не используется · только фронтенд</span>
+        <span>Учебный React‑проект · «Цифровой баланс» · 2026</span>
+        <span>Акцент на фронтенд и визуальную часть интерфейса</span>
       </footer>
     </div>
   )

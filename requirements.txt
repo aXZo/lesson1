@@ -1,4 +1,4 @@
-Digital Wellness – React single page
+«Цифровой баланс» – React single page
 ====================================
 
 Требования для запуска проекта:
