@@ -1,7 +1,20 @@
 import './style.css'
-import React from 'react'
+import React, { useState } from 'react'
 
 const App: React.FC = () => {
+  const [structureExpanded, setStructureExpanded] = useState(false)
+  const [activeDaySegment, setActiveDaySegment] = useState<'morning' | 'day' | 'evening'>('morning')
+  const [faqOpen, setFaqOpen] = useState<'Q1' | 'Q2' | 'Q3' | null>('Q1')
+
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const handleScrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div className="page">
       <header className="page-header">
@@ -13,11 +26,19 @@ const App: React.FC = () => {
           </div>
         </div>
         <nav className="nav">
-          <a href="#why">Зачем</a>
-          <a href="#habits">Привычки</a>
-          <a href="#tips">Советы</a>
+          <a href="#why" onClick={(e) => handleNavClick(e, 'why')}>
+            Зачем
+          </a>
+          <a href="#habits" onClick={(e) => handleNavClick(e, 'habits')}>
+            Привычки
+          </a>
+          <a href="#tips" onClick={(e) => handleNavClick(e, 'tips')}>
+            Советы
+          </a>
         </nav>
-        <button className="nav-cta">Начать сегодня</button>
+        <button className="nav-cta" onClick={() => handleScrollToSection('day-map')}>
+          Начать сегодня
+        </button>
       </header>
 
       <main>
@@ -30,8 +51,15 @@ const App: React.FC = () => {
               можно донести важную информацию о балансе между онлайн‑и офлайн‑жизнью.
             </p>
             <div className="hero-actions">
-              <button className="primary-btn">3 шага к балансу</button>
-              <button className="ghost-btn">Посмотреть структуру сайта</button>
+              <button className="primary-btn" onClick={() => handleScrollToSection('habits')}>
+                3 шага к балансу
+              </button>
+              <button
+                className={`ghost-btn ${structureExpanded ? 'ghost-btn--active' : ''}`}
+                onClick={() => setStructureExpanded((prev) => !prev)}
+              >
+                {structureExpanded ? 'Скрыть структуру сайта' : 'Посмотреть структуру сайта'}
+              </button>
             </div>
             <div className="hero-meta">
               <div>
@@ -43,6 +71,19 @@ const App: React.FC = () => {
                 <span className="meta-value">Учебный UI/UX‑концепт</span>
               </div>
             </div>
+            {structureExpanded && (
+              <div className="hero-structure">
+                <p className="hero-structure-title">Структура одностраничного сайта:</p>
+                <ol>
+                  <li>Hero‑блок с кратким описанием проекта «Цифровой баланс».</li>
+                  <li>Блок «Зачем нужен дизайн» с тремя карточками смыслов.</li>
+                  <li>Раздел «Привычки» с дорожной картой из трёх шагов.</li>
+                  <li>Практические советы и боковая колонка со стеком.</li>
+                  <li>Карта дня с примерами утренних, дневных и вечерних сценариев.</li>
+                  <li>FAQ с ответами на частые вопросы по проекту.</li>
+                </ol>
+              </div>
+            )}
           </div>
           <div className="hero-panel">
             <div className="hero-card">
@@ -213,8 +254,32 @@ const App: React.FC = () => {
             </p>
           </div>
 
+          <div className="day-toggle">
+            <button
+              type="button"
+              className={`day-toggle-btn ${activeDaySegment === 'morning' ? 'day-toggle-btn--active' : ''}`}
+              onClick={() => setActiveDaySegment('morning')}
+            >
+              Утро
+            </button>
+            <button
+              type="button"
+              className={`day-toggle-btn ${activeDaySegment === 'day' ? 'day-toggle-btn--active' : ''}`}
+              onClick={() => setActiveDaySegment('day')}
+            >
+              День
+            </button>
+            <button
+              type="button"
+              className={`day-toggle-btn ${activeDaySegment === 'evening' ? 'day-toggle-btn--active' : ''}`}
+              onClick={() => setActiveDaySegment('evening')}
+            >
+              Вечер
+            </button>
+          </div>
+
           <div className="steps">
-            <div className="step">
+            <div className={`step ${activeDaySegment === 'morning' ? 'step--active' : ''}`}>
               <div className="step-number">Утро</div>
               <div className="step-body">
                 <h3>Цифровой «зазор» после пробуждения</h3>
@@ -225,7 +290,7 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="step">
+            <div className={`step ${activeDaySegment === 'day' ? 'step--active' : ''}`}>
               <div className="step-number">День</div>
               <div className="step-body">
                 <h3>Фокус‑интервалы и короткие проверки</h3>
@@ -236,7 +301,7 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="step">
+            <div className={`step ${activeDaySegment === 'evening' ? 'step--active' : ''}`}>
               <div className="step-number">Вечер</div>
               <div className="step-body">
                 <h3>Мягкое снижение экранного времени</h3>
@@ -256,33 +321,42 @@ const App: React.FC = () => {
           </div>
 
           <div className="steps">
-            <div className="step">
+            <div
+              className={`step faq-step ${faqOpen === 'Q1' ? 'faq-step--open' : ''}`}
+              onClick={() => setFaqOpen(faqOpen === 'Q1' ? null : 'Q1')}
+            >
               <div className="step-number">Q1</div>
               <div className="step-body">
                 <h3>Для чего нужен этот сайт?</h3>
-                <p>
+                <p className="faq-answer">
                   Это учебный пример UI/UX‑дизайна: на нём удобно показывать работу с
                   сеткой, типографикой и смысловыми блоками на React.
                 </p>
               </div>
             </div>
 
-            <div className="step">
+            <div
+              className={`step faq-step ${faqOpen === 'Q2' ? 'faq-step--open' : ''}`}
+              onClick={() => setFaqOpen(faqOpen === 'Q2' ? null : 'Q2')}
+            >
               <div className="step-number">Q2</div>
               <div className="step-body">
                 <h3>Можно ли его расширить?</h3>
-                <p>
+                <p className="faq-answer">
                   Да, можно добавить реальные данные, авторизацию или интеграцию с API
                   экранного времени — архитектура лендинга это позволяет.
                 </p>
               </div>
             </div>
 
-            <div className="step">
+            <div
+              className={`step faq-step ${faqOpen === 'Q3' ? 'faq-step--open' : ''}`}
+              onClick={() => setFaqOpen(faqOpen === 'Q3' ? null : 'Q3')}
+            >
               <div className="step-number">Q3</div>
               <div className="step-body">
                 <h3>Почему одностраничный формат?</h3>
-                <p>
+                <p className="faq-answer">
                   Такой формат удобен для самостоятельной работы: все решения по дизайну и
                   структуре видны сразу, без сложной навигации.
                 </p>
