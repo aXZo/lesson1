@@ -1,0 +1,30 @@
+Digital Wellness – React single page
+====================================
+
+Требования для запуска проекта:
+
+- Node.js: версия 18.x или 20.x (LTS рекомендуется)
+- npm: 10+ (обычно ставится вместе с Node.js)
+
+Установка зависимостей:
+
+1) Открыть терминал в папке проекта:
+   c:\Users\Windows 11\Desktop\lesson
+
+2) Установить зависимости:
+   npm install
+
+3) Запустить режим разработки:
+   npm run dev
+
+4) Открыть в браузере адрес, который покажет Vite
+   (чаще всего http://localhost:5173).
+
+Список основных npm-зависимостей определяется в файле package.json:
+- react
+- react-dom
+- vite
+- typescript
+- @types/react
+- @types/react-dom
+
